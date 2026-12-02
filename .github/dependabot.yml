@@ -21,6 +21,12 @@ updates:
           - "@vue/*"
           - "vue-i18n"
           - "vue-router"
+    ignore:
+      # Babel 8 is ESM-only; babel-jest and @vue/vue3-jest still require
+      # @babel/core 7.x, so a major bump breaks `npm ci` and unit tests (#45).
+      # Remove once the Jest tooling supports Babel 8.
+      - dependency-name: "@babel/core"
+        update-types: ["version-update:semver-major"]
 
   # GitHub Actions
   - package-ecosystem: github-actions
